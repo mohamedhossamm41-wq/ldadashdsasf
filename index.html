@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1230">
+<title>DevStore | عالم التطبيقات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05091d;--navy:#101735;--blue:#315bff;--cyan:#27d9ff;
+  --text:#f6f5ff;--muted:#aaaed0;--card:#111a3b;--line:#354071;
+  --green:#22d6b2;--amber:#f59e0b;--red:#ef4444;
+  --shadow:0 15px 45px #02061699;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Cairo,Arial,sans-serif;color:var(--text);min-height:100vh;
+  background:radial-gradient(ellipse at 12% 8%,#45147a 0,transparent 32%),radial-gradient(ellipse at 88% 32%,#063e79 0,transparent 38%),linear-gradient(145deg,#07091e,#0b1230 55%,#090b20);
+  background-attachment:fixed;overflow-x:hidden;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+
+/* Header */
+.top{
+  position:sticky;top:0;z-index:20;
+  background:#080d25e6;border-bottom:1px solid #6d5bce66;backdrop-filter:blur(18px);
+  padding:12px max(4%,calc((100% - 1180px)/2));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 8px 35px #02061688;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;cursor:pointer}
+.logo{
+  width:44px;height:44px;border-radius:15px;flex:none;
+  background:linear-gradient(135deg,#00d8ff,#7438ff 65%,#e82bff);
+  display:grid;place-items:center;font-size:22px;box-shadow:0 0 22px #873cff77;
+}
+.brand small{display:block;font-size:10.5px;color:#b9b7e8;font-weight:600}
+.top-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chip-user{padding:6px 11px;border-radius:999px;background:#ffffff14;border:1px solid #6f7ec866;font-size:12px;font-weight:800;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{background:#252d68;color:#d9ddff;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.pill.ok{background:#18a87526;color:#6ee7b7;border:1px solid #18a87566}
+.pill.warn{background:#f59e0b26;color:#fde68a;border:1px solid #f59e0b66}
+.pill.bad{background:#ef444426;color:#fca5a5;border:1px solid #ef444466}
+
+.btn{padding:9px 15px;border-radius:13px;background:linear-gradient(110deg,#852cff,#245dff 65%,#00c9ed);border:1px solid #a68bff88;color:#fff;font-weight:800;font-size:13px;transition:.15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.light{background:#ffffff14;border:1px solid #8290d866}
+.btn.soft{background:#222d60;color:#dceaff;border:1px solid #5665b7}
+.btn.ok{background:#18a87529;color:#6ee7b7;border:1px solid #18a87577}
+.btn.warn{background:#f59e0b29;color:#fde68a;border:1px solid #f59e0b77}
+.btn.danger{background:#ef444429;color:#fca5a5;border:1px solid #ef444477}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:10px}
+
+/* Layout */
+.container{max-width:1180px;margin:22px auto 40px;padding:0 16px}
+.hero{
+  position:relative;overflow:hidden;min-height:210px;padding:30px;border-radius:26px;
+  background:radial-gradient(circle at 18% 50%,#8b28d966,transparent 38%),linear-gradient(110deg,#1b1450,#071e4b 58%,#063b70);
+  border:1px solid #5b79dfaa;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.hero-kicker{display:inline-block;color:#4ce5ff;font-size:12.5px;font-weight:800;margin-bottom:6px}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4.5vw,42px);line-height:1.25}
+.hero p{margin:0;color:#d2e2ff;font-size:15px;line-height:1.7;max-width:620px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-emblem{width:116px;height:116px;border-radius:32px;display:grid;place-items:center;font:900 40px Arial,sans-serif;background:linear-gradient(145deg,#1b3471,#14214d);border:1px solid #6f8cff;box-shadow:0 0 35px #466bff66}
+
+.tools{display:flex;gap:10px;margin:20px 0 12px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;height:48px;border:1px solid #5868b4;border-radius:16px;padding:0 16px;background:#111a3bd9;color:#fff;outline:none}
+.categories,.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.category,.tab{white-space:nowrap;padding:9px 16px;border-radius:13px;background:#18234a;color:#c8d0f0;border:1px solid #46548d;font-weight:800;font-size:13px}
+.category.active,.tab.active{background:linear-gradient(110deg,#8b29ec,#245dff);color:#fff;border-color:#a78aff}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:13px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.stat{background:#0b1331;border:1px solid var(--line);border-radius:15px;padding:13px}
+.stat small{color:var(--muted);font-size:11.5px;font-weight:700}
+.stat strong{display:block;font-size:22px;margin-top:3px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.app-card,.panel{background:linear-gradient(145deg,#18234b,#0d1533);border:1px solid #5262a0;border-radius:20px;padding:16px;box-shadow:0 8px 25px #0005}
+.app-card{display:flex;flex-direction:column;gap:8px;transition:.18s}
+.app-card:hover{transform:translateY(-3px);border-color:#9b71ff}
+.app-icon{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#1a5b9c,#7625c9);display:grid;place-items:center;font-size:28px;overflow:hidden}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.app-card h3{margin:4px 0 0;font-size:16px}
+.app-card p{margin:0;color:#b7c2e8;font-size:12.5px;line-height:1.6}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.stars{color:#ffd34e;font-size:13px;font-weight:800}
+.empty{background:#111a3b;border:1px dashed #6978bd;border-radius:16px;padding:26px;text-align:center;color:#bdc8eb;grid-column:1/-1}
+
+.admin-item{border:1px solid #53629c;background:#0c1432;padding:13px;border-radius:14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.admin-item-main{flex:1;min-width:220px}
+.admin-item h4{margin:0 0 4px;font-size:15px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.admin-item p{margin:3px 0;color:#b5c0e6;font-size:12.5px;line-height:1.55}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Mode banners & routing */
+body.developer-mode .hero{background:radial-gradient(circle at 18% 50%,#b12bff66,transparent 38%),linear-gradient(110deg,#35105f,#151b58 58%,#07517a);border-color:#a46bff}
+body.admin-mode main.container>.hero,
+body.admin-mode main.container>.tools,
+body.admin-mode main.container>.categories,
+body.admin-mode main.container>.tabs,
+body.admin-mode main.container>.section-head,
+body.admin-mode main.container>#appsGrid,
+body.admin-mode main.container>#developerPanel{display:none!important}
+body.admin-mode #adminPanel{display:block!important;margin-top:0!important;border-color:#39bdf5}
+
+/* Modal & Toast */
+.modal-wrap{position:fixed;inset:0;background:#020617d9;backdrop-filter:blur(8px);display:grid;place-items:center;padding:14px;z-index:40;overflow:auto}
+.modal{background:linear-gradient(145deg,#18234b,#0a1230);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:20px;border:1px solid #6573bb;box-shadow:0 25px 80px #000b}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.modal-head h2{margin:0;font-size:19px}
+.close{background:#29345e;color:#fff;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:800}
+.field{display:grid;gap:6px;margin:11px 0}
+.field label{font-size:12.5px;font-weight:800;color:#cbd5ff}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border:1px solid #52629a;border-radius:12px;background:#0b1432;color:#fff;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.6;margin:10px 0;background:#172d60;color:#cce2ff;border:1px solid #3c65b5}
+.notice.ok{background:#18a8751f;color:#a7f3d0;border-color:#18a87566}
+.notice.warn{background:#f59e0b1f;color:#fde68a;border-color:#f59e0b66}
+.code-box{direction:ltr;text-align:left;background:#060a19;color:#a5f3fc;border:1px solid #354782;border-radius:12px;padding:12px;font-family:monospace;font-size:11.5px;overflow:auto;white-space:pre}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:80;background:#101b42;color:#fff;border:1px solid #6b84e6;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:800;box-shadow:0 12px 30px #0009;max-width:92vw;text-align:center}
+.footer{text-align:center;color:var(--muted);padding:26px 10px;font-size:12px}
+
+@media(max-width:600px){
+  .hero{flex-direction:column;align-items:flex-start;padding:20px}
+  .hero-emblem{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .row{grid-template-columns:1fr}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" id="brandHome">
+    <div class="logo">▶</div>
+    <span>DevStore <small id="brandSub">تطبيقاتك.. متجرك</small></span>
+  </div>
+  <div class="top-actions">
+    <span id="userLabel" class="chip-user hidden"></span>
+    <span id="pointsBadge" class="pill hidden" style="background:#fff;color:#18366f;cursor:pointer">⭐ 0 نقطة</span>
+    <button class="btn light sm hidden" id="dailyBtn" type="button">استلام 5 نقاط اليوم</button>
+    <button class="btn light sm hidden" id="adminShortcut" type="button">لوحة الإدارة</button>
+    <button class="btn light sm hidden" id="devShortcut" type="button">لوحة المطور</button>
+    <button class="btn light sm hidden" id="storeShortcut" type="button">المتجر</button>
+    <button class="btn sm" id="loginBtn" type="button">دخول / حساب جديد</button>
+    <button class="btn soft sm hidden" id="logoutBtn" type="button">خروج</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="hero-kicker" id="heroKicker">✦ عالم التطبيقات بين إيديك</span>
+      <h1 id="heroTitle">اكتشف تطبيقك القادم</h1>
+      <p id="heroDesc">تطبيقات وألعاب وأدوات مفيدة — كل ما تحتاجه في مكان واحد.</p>
+      <div class="hero-cta">
+        <button class="btn sm" id="developerBtn" type="button">ابدأ كمطور ➜</button>
+        <button class="btn light sm" id="complaintBtn" type="button">صوتك يهمنا</button>
+      </div>
+    </div>
+    <div class="hero-emblem" aria-hidden="true">DS</div>
+  </section>
+
+  <div class="tools">
+    <input id="search" class="search" placeholder="ابحث عن تطبيقات ومطورين...">
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="all" type="button">الكل</button>
+    <button class="category" data-category="games" type="button">الألعاب</button>
+    <button class="category" data-category="tools" type="button">الأدوات</button>
+    <button class="category" data-category="education" type="button">التعليم</button>
+    <button class="category" data-category="other" type="button">أخرى</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-filter="all" type="button">كل التطبيقات</button>
+    <button class="tab" data-filter="featured" type="button">الأعلى تقييماً</button>
+    <button class="tab" data-filter="free" type="button">مجانية</button>
+    <button class="tab" data-filter="paid" type="button">مدفوعة بالنقاط</button>
+    <button class="tab" data-filter="mine" type="button">تطبيقاتي</button>
+  </div>
+
+  <div class="section-head">
+    <h2 id="listTitle">التطبيقات المتاحة</h2>
+    <span class="muted" id="countLabel"></span>
+  </div>
+  <section id="appsGrid" class="grid"><div class="empty">جارٍ تحميل التطبيقات...</div></section>
+
+  <!-- لوحة المطور -->
+  <section id="developerPanel" class="panel hidden" style="margin-top:22px">
+    <div class="section-head" style="margin-top:0">
+      <h2>✦ لوحة المطور</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" id="addAppBtn" type="button">＋ إضافة تطبيق</button>
+        <button class="btn light sm" id="refreshDevBtn" type="button">تحديث</button>
+      </div>
+    </div>
+    <div id="developerNotice" class="notice"></div>
+    <div class="stats">
+      <div class="stat"><small>إجمالي تطبيقاتي</small><strong id="devStatTotal">0</strong></div>
+      <div class="stat"><small>منشورة</small><strong id="devStatApproved">0</strong></div>
+      <div class="stat"><small>قيد المراجعة</small><strong id="devStatPending">0</strong></div>
+      <div class="stat"><small>التنزيلات</small><strong id="devStatDownloads">0</strong></div>
+    </div>
+    <div id="devAppsList"><div class="empty">جارٍ تحميل تطبيقاتك...</div></div>
+  </section>
+
+  <!-- لوحة الإدارة -->
+  <section id="adminPanel" class="panel hidden" style="margin-top:22px">
+    <div class="section-head" style="margin-top:0">
+      <h2>لوحة إدارة DevStore <span class="pill ok">مفعّلة</span></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" id="refreshAdminBtn" type="button">تحديث البيانات</button>
+        <button class="btn light sm" id="rulesBtn" type="button">قواعد Firestore</button>
+        <button class="btn soft sm" id="adminToStoreBtn" type="button">عرض المتجر</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>المستخدمون</small><strong id="admUsers">0</strong></div>
+      <div class="stat"><small>المطورون</small><strong id="admDevs">0</strong></div>
+      <div class="stat"><small>التطبيقات</small><strong id="admApps">0</strong></div>
+      <div class="stat"><small>معلقة</small><strong id="admPending">0</strong></div>
+      <div class="stat"><small>مقبولة</small><strong id="admApproved">0</strong></div>
+      <div class="stat"><small>مرفوضة</small><strong id="admRejected">0</strong></div>
+    </div>
+    <div class="tabs" id="adminTabs">
+      <button class="tab active" data-atab="devs" type="button">طلبات المطورين</button>
+      <button class="tab" data-atab="apps" type="button">مراجعة التطبيقات</button>
+      <button class="tab" data-atab="users" type="button">المستخدمون والنقاط</button>
+      <button class="tab" data-atab="support" type="button">الشكاوى والاقتراحات</button>
+      <button class="tab" data-atab="tx" type="button">سجل النقاط</button>
+    </div>
+    <div id="adminContent"><div class="empty">جارٍ تحميل لوحة الإدارة...</div></div>
+  </section>
+
+  <footer class="footer">© DevStore — منصة التطبيقات والمطورين</footer>
+</main>
+
+<div id="modalRoot" class="hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDHxtouagywowHSF2ZyXEUphjueTwXnTUc",
+  authDomain: "mmohammd.firebaseapp.com",
+  projectId: "mmohammd",
+  storageBucket: "mmohammd.firebasestorage.app",
+  messagingSenderId: "541063401754",
+  appId: "1:541063401754:web:0be66a632d09174c77dca3",
+  measurementId: "G-ZSYQ19PSQH"
+};
+const ADMIN_EMAIL = "mohamedhossamm41@gmail.com";
+const CAT_LABEL = { games:"الألعاب", tools:"الأدوات", education:"التعليم", other:"أخرى" };
+const STATUS_LABEL = { pending:"قيد المراجعة", approved:"منشور", rejected:"مرفوض" };
+const FIRESTORE_RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() { return isSignedIn() && request.auth.token.email == 'mohamedhossamm41@gmail.com'; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid);
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.developerStatus == resource.data.developerStatus
+        && request.resource.data.points == resource.data.points
+      );
+      match /unlockedApps/{appId} {
+        allow read, create: if isOwner(uid) || isAdmin();
+      }
+    }
+    match /projects/{projectId} {
+      allow read: if resource.data.status == 'approved' || isAdmin() || (isSignedIn() && resource.data.developerId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.developerId == request.auth.uid;
+      allow update, delete: if isAdmin() || (isSignedIn() && resource.data.developerId == request.auth.uid);
+    }
+    match /developerRequests/{reqId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+    match /reviews/{revId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+    match /supportMessages/{msgId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+    match /downloads/{dlId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.developerId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+    match /pointTransactions/{txId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin() || (isSignedIn() && request.resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+  }
+}`;
+
+let auth = null, db = null, currentUser = null, currentProfile = null;
+let apps = [], activeFilter = "all", activeCategory = "all", activeAdminTab = "devs", currentMode = "store";
+let adminCache = { devs:[], projects:[], users:[], support:[], tx:[] };
+
+const $ = id => document.getElementById(id);
+const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin = () => !!(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+const isDevAccount = () => !!(isAdmin() || (currentProfile && (currentProfile.role === "developer" || currentProfile.accountType === "developer" || currentProfile.developerStatus === "pending" || currentProfile.developerStatus === "approved")));
+const isDevApproved = () => !!(isAdmin() || currentProfile?.developerStatus === "approved");
+const toMs = ts => !ts ? 0 : (typeof ts.toMillis === "function" ? ts.toMillis() : (ts.seconds ? ts.seconds * 1000 : 0));
+
+let toastTimer = null;
+function toast(t) {
+  const el = $("toast");
+  el.textContent = t;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+function showModal(title, body) {
+  $("modalRoot").innerHTML = `<div class="modal-wrap" id="wrap"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="close" type="button" onclick="closeModal()">إغلاق</button></div>${body}</div></div>`;
+  $("modalRoot").classList.remove("hidden");
+  $("wrap").addEventListener("click", e => { if (e.target.id === "wrap") closeModal(); });
+}
+function closeModal() { $("modalRoot").classList.add("hidden"); $("modalRoot").innerHTML = ""; }
+function requireLogin() { if (!currentUser) { openAuth(); return false; } return true; }
+
+function firebaseError(e) {
+  const c = e?.code || "";
+  if (c === "auth/email-already-in-use") return "هذا البريد مسجل بالفعل. سجّل الدخول بدل إنشاء حساب جديد.";
+  if (c === "auth/weak-password") return "كلمة المرور يجب ألا تقل عن 6 أحرف.";
+  if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "البريد أو كلمة المرور غير صحيحة.";
+  if (c === "auth/invalid-email") return "صيغة البريد الإلكتروني غير صحيحة.";
+  if (c === "permission-denied") return "صلاحيات Firestore منعت العملية — راجع تبويب قواعد Firestore في لوحة الإدارة.";
+  return e?.message || "حدث خطأ غير متوقع.";
+}
+
+function setMode(mode) {
+  if (mode === "admin" && !isAdmin()) mode = "store";
+  if (mode === "developer" && !isDevAccount()) mode = "store";
+  currentMode = mode;
+  document.body.classList.toggle("admin-mode", mode === "admin");
+  document.body.classList.toggle("developer-mode", mode === "developer");
+  $("adminPanel").classList.toggle("hidden", mode !== "admin");
+  $("developerPanel").classList.toggle("hidden", mode !== "developer");
+  $("brandSub").textContent = mode === "admin" ? "لوحة الإدارة" : mode === "developer" ? "مساحة المطورين" : "تطبيقاتك.. متجرك";
+
+  $("storeShortcut").classList.toggle("hidden", !currentUser || mode === "store");
+  $("devShortcut").classList.toggle("hidden", !currentUser || !isDevAccount() || mode === "developer");
+  $("adminShortcut").classList.toggle("hidden", !isAdmin() || mode === "admin");
+
+  if (mode === "admin") loadAdmin();
+  if (mode === "developer") loadDeveloperPanel();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+/* ---------- Auth ---------- */
+function openAuth() {
+  showModal("حسابك في DevStore", `
+    <div class="tabs">
+      <button class="tab active" id="modeLogin" type="button">تسجيل الدخول</button>
+      <button class="tab" id="modeRegister" type="button">حساب جديد</button>
+    </div>
+    <form id="authForm">
+      <div id="regFields" class="hidden">
+        <div class="field"><label>الاسم</label><input id="authName" autocomplete="name" placeholder="اسمك الكامل"></div>
+        <div class="field"><label>نوع الحساب</label>
+          <select id="accountType">
+            <option value="user">حساب مستخدم عادي</option>
+            <option value="developer">حساب مطور</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>البريد الإلكتروني</label><input id="authEmail" type="email" required autocomplete="email" placeholder="example@mail.com"></div>
+      <div class="field"><label>كلمة المرور</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="6 أحرف على الأقل"></div>
+      <button class="btn" style="width:100%" id="authSubmit" type="submit">متابعة</button>
+    </form>
+  `);
+  let mode = "login";
+  const setM = m => {
+    mode = m;
+    $("regFields").classList.toggle("hidden", m === "login");
+    $("modeLogin").classList.toggle("active", m === "login");
+    $("modeRegister").classList.toggle("active", m === "register");
+    $("authSubmit").textContent = m === "login" ? "تسجيل الدخول" : "إنشاء الحساب";
+  };
+  $("modeLogin").onclick = () => setM("login");
+  $("modeRegister").onclick = () => setM("register");
+
+  $("authForm").onsubmit = async e => {
+    e.preventDefault();
+    const email = $("authEmail").value.trim().toLowerCase();
+    const pass = $("authPassword").value;
+    const btn = $("authSubmit");
+    btn.disabled = true;
+    try {
+      if (mode === "login") {
+        await auth.signInWithEmailAndPassword(email, pass);
+        toast("تم تسجيل الدخول بنجاح.");
+      } else {
+        const name = $("authName").value.trim() || "مستخدم";
+        const type = $("accountType").value;
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        await cred.user.updateProfile({ displayName: name });
+        const isAdm = email === ADMIN_EMAIL.toLowerCase();
+        await db.collection("users").doc(cred.user.uid).set({
+          name, email,
+          role: isAdm ? "admin" : (type === "developer" ? "developer" : "user"),
+          accountType: isAdm ? "admin" : type,
+          developerStatus: isAdm ? "approved" : (type === "developer" ? "pending" : "none"),
+          points: 0, dailyStreak: 0,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge:true });
+        if (type === "developer" && !isAdm) {
+          await db.collection("developerRequests").add({
+            userId: cred.user.uid, email, name, bio:"طلب حساب مطور جديد", portfolio:"",
+            status:"pending", createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+        toast("تم إنشاء الحساب بنجاح.");
+      }
+      closeModal();
+    } catch (err) {
+      toast(firebaseError(err));
+      btn.disabled = false;
+    }
+  };
+}
+
+async function loadProfile(user) {
+  if (!user) return null;
+  const isAdm = user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  const ref = db.collection("users").doc(user.uid);
+  try {
+    const snap = await ref.get();
+    if (!snap.exists) {
+      const p = {
+        name: user.displayName || (isAdm ? "المدير العام" : "مستخدم"),
+        email: user.email,
+        role: isAdm ? "admin" : "user",
+        accountType: isAdm ? "admin" : "user",
+        developerStatus: isAdm ? "approved" : "none",
+        points: 0, dailyStreak: 0,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      await ref.set(p, { merge:true });
+      return p;
+    }
+    const data = snap.data();
+    if (isAdm && (data.role !== "admin" || data.developerStatus !== "approved")) {
+      ref.set({ role:"admin", accountType:"admin", developerStatus:"approved" }, { merge:true }).catch(()=>{});
+      return { ...data, role:"admin", accountType:"admin", developerStatus:"approved" };
+    }
+    return data;
+  } catch (e) {
+    console.warn("Profile fallback:", e);
+    return {
+      name: user.displayName || user.email,
+      email: user.email,
+      role: isAdm ? "admin" : "user",
+      accountType: isAdm ? "admin" : "user",
+      developerStatus: isAdm ? "approved" : "none",
+      points: 0
+    };
+  }
+}
+
+function updateAccountUI() {
+  const logged = !!currentUser;
+  $("loginBtn").classList.toggle("hidden", logged);
+  $("logoutBtn").classList.toggle("hidden", !logged);
+  $("userLabel").classList.toggle("hidden", !logged);
+  $("pointsBadge").classList.toggle("hidden", !logged);
+  $("dailyBtn").classList.toggle("hidden", !logged);
+  $("developerBtn").classList.toggle("hidden", isDevAccount());
+
+  if (logged) {
+    $("userLabel").textContent = currentUser.displayName || currentProfile?.name || currentUser.email;
+    updatePointsUI();
+    if (isAdmin()) setMode("admin");
+    else if (isDevAccount()) setMode("developer");
+    else setMode("store");
+  } else {
+    setMode("store");
+  }
+}
+
+function updatePointsUI() {
+  const n = Number(currentProfile?.points || 0);
+  $("pointsBadge").textContent = `⭐ ${n} نقطة`;
+  const today = new Date().toLocaleDateString("en-CA");
+  const claimed = currentProfile?.lastDailyClaim === today;
+  $("dailyBtn").textContent = claimed ? "تم استلام اليوم ✓" : "استلام 5 نقاط اليوم";
+  $("dailyBtn").disabled = claimed;
+}
+
+async function claimDailyPoints() {
+  if (!requireLogin()) return;
+  const ref = db.collection("users").doc(currentUser.uid);
+  const today = new Date().toLocaleDateString("en-CA");
+  try {
+    await db.runTransaction(async tx => {
+      const snap = await tx.get(ref);
+      const u = snap.data() || {};
+      if (u.lastDailyClaim === today) throw new Error("DAILY_ALREADY");
+      const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
+      const streak = u.lastDailyClaim === yDate.toLocaleDateString("en-CA") ? (Number(u.dailyStreak)||0) + 1 : 1;
+      const reward = 5 + (streak % 7 === 0 ? 15 : 0);
+      tx.set(ref, { points:(Number(u.points)||0) + reward, lastDailyClaim:today, dailyStreak:streak }, { merge:true });
+      tx.set(db.collection("pointTransactions").doc(), {
+        userId: currentUser.uid, type:"daily_reward", amount:reward,
+        description: streak % 7 === 0 ? "مكافأة الدخول اليومي + 7 أيام" : "مكافأة الدخول اليومي",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    });
+    currentProfile = await loadProfile(currentUser);
+    updatePointsUI();
+    toast("تمت إضافة نقاط اليوم إلى رصيدك.");
+  } catch (e) {
+    toast(e.message === "DAILY_ALREADY" ? "استلمت نقاط اليوم بالفعل." : firebaseError(e));
+  }
+}
+
+async function openPointsHistory() {
+  if (!requireLogin()) return;
+  showModal("رصيد النقاط وسجل العمليات", `<div class="notice ok">رصيدك الحالي: <strong>${Number(currentProfile?.points||0)} نقطة</strong></div><div id="txUserBox"><div class="empty">جارٍ التحميل...</div></div>`);
+  try {
+    const snap = await db.collection("pointTransactions").where("userId","==",currentUser.uid).get();
+    const list = snap.docs.map(d=>d.data()).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+    $("txUserBox").innerHTML = list.length ? list.map(t=>`<div class="admin-item"><div class="admin-item-main"><h4>${esc(t.description||t.type)}</h4><p>${t.createdAt?new Date(toMs(t.createdAt)).toLocaleString("ar-EG"):""}</p></div><span class="pill ${Number(t.amount)>=0?"ok":"bad"}">${Number(t.amount)>=0?"+"+t.amount:t.amount} نقطة</span></div>`).join("") : `<div class="empty">لا توجد عمليات بعد.</div>`;
+  } catch (e) { $("txUserBox").innerHTML = `<div class="empty">${esc(firebaseError(e))}</div>`; }
+}
+
+/* ---------- Store Apps ---------- */
+async function loadApps() {
+  try {
+    const snap = await db.collection("projects").where("status","==","approved").get();
+    apps = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+    renderApps();
+  } catch (e) {
+    $("appsGrid").innerHTML = `<div class="empty">تعذر تحميل التطبيقات. تحقق من اتصال الإنترنت أو قواعد Firestore.</div>`;
+  }
+}
+
+function renderApps() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = apps.filter(a => {
+    const cost = Number(a.pointsCost || 0);
+    if (activeFilter === "mine" && a.developerId !== currentUser?.uid) return false;
+    if (activeFilter === "featured" && Number(a.rating || 0) < 4 && !a.featured) return false;
+    if (activeFilter === "free" && cost > 0) return false;
+    if (activeFilter === "paid" && cost <= 0) return false;
+    if (activeCategory !== "all" && (a.category || "other") !== activeCategory) return false;
+    if (q && !`${a.name||""} ${a.description||""} ${a.developerName||""}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $("countLabel").textContent = `${list.length} تطبيق`;
+  $("appsGrid").innerHTML = list.length ? list.map(a => `
+    <article class="app-card">
+      <div class="app-icon">${a.iconUrl?`<img src="${esc(a.iconUrl)}" alt="">`:"📱"}</div>
+      <h3>${esc(a.name||"تطبيق")}</h3>
+      <p>${esc(a.developerName||"مطور مستقل")} · ${esc(CAT_LABEL[a.category||"other"]||"أخرى")}</p>
+      <p>${esc((a.description||"").slice(0,90))}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="pill ${Number(a.pointsCost||0)>0?"warn":"ok"}">${Number(a.pointsCost||0)>0?Number(a.pointsCost)+" نقطة":"مجاني"}</span>
+        ${a.developerVerified?`<span class="pill ok">معتمد</span>`:""}
+      </div>
+      <div class="card-foot">
+        <span class="stars">★ ${Number(a.rating||0).toFixed(1)}</span>
+        <button class="btn soft sm" type="button" onclick="openDetails('${a.id}')">التفاصيل</button>
+      </div>
+    </article>
+  `).join("") : `<div class="empty">لا توجد تطبيقات مطابقة حالياً.</div>`;
+}
+
+async function openDetails(id) {
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  const cost = Math.max(0, Number(a.pointsCost)||0);
+  showModal("تفاصيل التطبيق", `
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
+      <div class="app-icon">${a.iconUrl?`<img src="${esc(a.iconUrl)}">`:"📱"}</div>
+      <div><h3 style="margin:0">${esc(a.name)}</h3><div class="muted">${esc(a.developerName||"مطور مستقل")}</div><div class="stars">★ ${Number(a.rating||0).toFixed(1)}</div></div>
+    </div>
+    <p style="line-height:1.7">${esc(a.description||"لا يوجد وصف.")}</p>
+    <p class="muted">الإصدار: ${esc(a.version||"1.0")} · التنزيلات: ${Number(a.downloadsCount||0)}</p>
+    <button class="btn" style="width:100%;margin:10px 0" id="dlBtn" type="button">${cost>0?`فتح وتحميل مقابل ${cost} نقطة`:"تنزيل التطبيق مجاناً"}</button>
+    <div class="field"><label>تقييمك</label>
+      <select id="revStars"><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option><option value="2">نجمتان</option><option value="1">نجمة</option></select>
+      <textarea id="revText" placeholder="اكتب رأيك..."></textarea>
+      <button class="btn soft sm" id="revBtn" type="button">إرسال التقييم</button>
+    </div>
+  `);
+  $("dlBtn").onclick = async () => {
+    if (!requireLogin()) return;
+    if (!a.apkUrl) return toast("لم يضف المطور رابط APK بعد.");
+    try {
+      if (cost > 0) {
+        const uRef = db.collection("users").doc(currentUser.uid);
+        const unRef = uRef.collection("unlockedApps").doc(id);
+        await db.runTransaction(async tx => {
+          const [us, un] = await Promise.all([tx.get(uRef), tx.get(unRef)]);
+          if (un.exists) return;
+          const bal = Number(us.data()?.points)||0;
+          if (bal < cost) throw new Error("NO_PTS");
+          tx.update(uRef, { points: bal - cost });
+          tx.set(unRef, { projectId:id, paidPoints:cost, unlockedAt:firebase.firestore.FieldValue.serverTimestamp() });
+          tx.set(db.collection("pointTransactions").doc(), { userId:currentUser.uid, type:"app_unlock", amount:-cost, description:"فتح تطبيق: "+(a.name||""), createdAt:firebase.firestore.FieldValue.serverTimestamp() });
+        });
+        currentProfile = await loadProfile(currentUser);
+        updatePointsUI();
+      }
+      db.collection("downloads").add({ projectId:id, developerId:a.developerId||"", userId:currentUser.uid, createdAt:firebase.firestore.FieldValue.serverTimestamp() }).catch(()=>{});
+      db.collection("projects").doc(id).update({ downloadsCount:firebase.firestore.FieldValue.increment(1) }).catch(()=>{});
+      window.open(a.apkUrl, "_blank", "noopener");
+      toast("تم فتح رابط التحميل.");
+    } catch (e) { toast(e.message==="NO_PTS"?"رصيد النقاط غير كافٍ.":firebaseError(e)); }
+  };
+  $("revBtn").onclick = async () => {
+    if (!requireLogin()) return;
+    try {
+      await db.collection("reviews").add({ projectId:id, userId:currentUser.uid, userName:currentUser.displayName||"مستخدم", rating:Number($("revStars").value), comment:$("revText").value.trim(), createdAt:firebase.firestore.FieldValue.serverTimestamp() });
+      $("revText").value = "";
+      toast("تم إرسال تقييمك.");
+    } catch (e) { toast(firebaseError(e)); }
+  };
+}
+
+function openComplaint() {
+  showModal("صوتك يهمنا", `
+    <form id="compForm">
+      <div class="field"><label>النوع</label><select id="compType"><option>شكوى</option><option>اقتراح</option><option>بلاغ عن تطبيق</option><option>مشكلة في الحساب</option></select></div>
+      <div class="field"><label>العنوان</label><input id="compSub" required maxlength="100"></div>
+      <div class="field"><label>التفاصيل</label><textarea id="compMsg" required maxlength="3000"></textarea></div>
+      <button class="btn" style="width:100%" type="submit">إرسال إلى الإدارة</button>
+    </form>
+  `);
+  $("compForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!requireLogin()) return;
+    try {
+      await db.collection("supportMessages").add({
+        type:$("compType").value, subject:$("compSub").value.trim(), message:$("compMsg").value.trim(),
+        userId:currentUser.uid, userEmail:currentUser.email, userName:currentUser.displayName||"",
+        status:"new", createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+      closeModal();
+      toast("تم إرسال رسالتك إلى الإدارة.");
+    } catch (err) { toast(firebaseError(err)); }
+  };
+}
+
+/* ---------- Developer Panel ---------- */
+function requestDeveloper() {
+  if (!requireLogin()) return;
+  showModal("طلب اعتماد كمطور", `
+    <form id="devReqForm">
+      <div class="field"><label>اسم المطور أو الفريق</label><input id="devReqName" required value="${esc(currentUser.displayName||"")}"></div>
+      <div class="field"><label>نبذة عن أعمالك</label><textarea id="devReqBio" required></textarea></div>
+      <div class="field"><label>رابط أعمالك (اختياري)</label><input id="devReqLink" type="url" placeholder="https://"></div>
+      <button class="btn" style="width:100%" type="submit">إرسال الطلب وتفعيل لوحة المطور</button>
+    </form>
+  `);
+  $("devReqForm").onsubmit = async e => {
+    e.preventDefault();
+    try {
+      await db.collection("developerRequests").add({
+        userId:currentUser.uid, email:currentUser.email, name:$("devReqName").value.trim(),
+        bio:$("devReqBio").value.trim(), portfolio:$("devReqLink").value.trim(),
+        status:"pending", createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await db.collection("users").doc(currentUser.uid).set({ role:"developer", accountType:"developer", developerStatus:"pending" }, { merge:true });
+      currentProfile = await loadProfile(currentUser);
+      updateAccountUI();
+      closeModal();
+      toast("تم إرسال طلبك وفتح لوحة المطور.");
+    } catch (err) { toast(firebaseError(err)); }
+  };
+}
+
+async function loadDeveloperPanel() {
+  if (!currentUser) return;
+  const approved = isDevApproved();
+  $("addAppBtn").disabled = !approved;
+  $("developerNotice").className = approved ? "notice ok" : "notice warn";
+  $("developerNotice").textContent = approved
+    ? "حسابك معتمد كمطور. يمكنك إضافة التطبيقات وتعديلها وحذفها."
+    : "حسابك قيد المراجعة من الإدارة. فور اعتمادك من لوحة الإدارة ستتمكن من رفع التطبيقات.";
+  try {
+    const snap = await db.collection("projects").where("developerId","==",currentUser.uid).get();
+    const list = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+    $("devStatTotal").textContent = list.length;
+    $("devStatApproved").textContent = list.filter(x=>x.status==="approved").length;
+    $("devStatPending").textContent = list.filter(x=>x.status==="pending").length;
+    $("devStatDownloads").textContent = list.reduce((s,x)=>s+(Number(x.downloadsCount)||0),0);
+    $("devAppsList").innerHTML = list.length ? list.map(a => `
+      <div class="admin-item">
+        <div class="admin-item-main">
+          <h4>${esc(a.name)} <span class="pill ${a.status==="approved"?"ok":a.status==="rejected"?"bad":"warn"}">${esc(STATUS_LABEL[a.status]||a.status)}</span></h4>
+          <p>${esc(a.description||"")}</p>
+          <p>التصنيف: ${esc(CAT_LABEL[a.category||"other"]||"أخرى")} · النقاط: ${Number(a.pointsCost||0)} · التنزيلات: ${Number(a.downloadsCount||0)}</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn soft sm" type="button" onclick='openAppForm(${JSON.stringify(a).replace(/'/g,"&#39;")})'>تعديل</button>
+          <button class="btn danger sm" type="button" onclick="deleteDevApp('${a.id}')">حذف</button>
+        </div>
+      </div>
+    `).join("") : `<div class="empty">لم تضف أي تطبيقات بعد.</div>`;
+  } catch (e) { $("devAppsList").innerHTML = `<div class="empty">${esc(firebaseError(e))}</div>`; }
+}
+
+function openAppForm(existing = null) {
+  if (!requireLogin()) return;
+  if (!isDevApproved()) return toast("إضافة التطبيقات متاحة بعد اعتماد الإدارة.");
+  const isEdit = !!existing;
+  const pts = [0,1,2,5,10,20,50,100].map(v => `<option value="${v}" ${Number(existing?.pointsCost||0)===v?"selected":""}>${v===0?"مجاني":v+" نقطة"}</option>`).join("");
+  showModal(isEdit ? "تعديل التطبيق" : "إضافة تطبيق جديد", `
+    <form id="appForm">
+      <div class="field"><label>اسم التطبيق</label><input id="appName" required value="${esc(existing?.name||"")}"></div>
+      <div class="field"><label>وصف التطبيق</label><textarea id="appDesc" required>${esc(existing?.description||"")}</textarea></div>
+      <div class="row">
+        <div class="field"><label>الإصدار</label><input id="appVer" value="${esc(existing?.version||"1.0")}"></div>
+        <div class="field"><label>التصنيف</label><select id="appCat"><option value="games">الألعاب</option><option value="tools">الأدوات</option><option value="education">التعليم</option><option value="other">أخرى</option></select></div>
+      </div>
+      <div class="field"><label>رابط الأيقونة (اختياري)</label><input id="appIcon" type="url" value="${esc(existing?.iconUrl||"")}"></div>
+      <div class="field"><label>السعر بالنقاط</label><select id="appCost">${pts}</select></div>
+      <div class="field"><label>رابط APK</label><input id="appApk" type="url" required value="${esc(existing?.apkUrl||"")}"></div>
+      <button class="btn" style="width:100%" type="submit">${isEdit?"حفظ التعديلات":"إرسال للمراجعة"}</button>
+    </form>
+  `);
+  if (existing?.category) $("appCat").value = existing.category;
+  $("appForm").onsubmit = async e => {
+    e.preventDefault();
+    const payload = {
+      name:$("appName").value.trim(), description:$("appDesc").value.trim(),
+      version:$("appVer").value.trim()||"1.0", iconUrl:$("appIcon").value.trim(),
+      category:$("appCat").value, apkUrl:$("appApk").value.trim(),
+      pointsCost:Number($("appCost").value)||0, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+    };
+    try {
+      if (isEdit) {
+        await db.collection("projects").doc(existing.id).update(payload);
+        toast("تم تحديث التطبيق.");
+      } else {
+        await db.collection("projects").add({
+          ...payload, developerId:currentUser.uid, developerName:currentUser.displayName||currentProfile?.name||"مطور",
+          developerVerified:isAdmin()||currentProfile?.developerStatus==="approved",
+          status:isAdmin()?"approved":"pending", rating:0, downloadsCount:0,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        toast(isAdmin()?"تم نشر التطبيق مباشرة.":"تم إرسال التطبيق للمراجعة.");
+      }
+      closeModal(); loadDeveloperPanel(); loadApps();
+    } catch (err) { toast(firebaseError(err)); }
+  };
+}
+
+async function deleteDevApp(id) {
+  if (!confirm("حذف التطبيق؟")) return;
+  try { await db.collection("projects").doc(id).delete(); toast("تم الحذف."); loadDeveloperPanel(); loadApps(); }
+  catch (e) { toast(firebaseError(e)); }
+}
+
+/* ---------- Admin Panel ---------- */
+async function loadAdmin() {
+  if (!isAdmin()) return;
+  try {
+    const [devs, projects, users, support, tx] = await Promise.all([
+      db.collection("developerRequests").get(),
+      db.collection("projects").get(),
+      db.collection("users").get(),
+      db.collection("supportMessages").get(),
+      db.collection("pointTransactions").get().catch(()=>({docs:[]}))
+    ]);
+    adminCache.devs = devs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+    adminCache.projects = projects.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+    adminCache.users = users.docs.map(d=>({id:d.id,...d.data()}));
+    adminCache.support = support.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+    adminCache.tx = (tx.docs||[]).map(d=>({id:d.id,...d.data()})).sort((a,b)=>toMs(b.createdAt)-toMs(a.createdAt));
+
+    $("admUsers").textContent = adminCache.users.length;
+    $("admDevs").textContent = adminCache.users.filter(u=>u.role==="developer"||u.developerStatus==="approved").length;
+    $("admApps").textContent = adminCache.projects.length;
+    $("admPending").textContent = adminCache.projects.filter(p=>p.status==="pending").length;
+    $("admApproved").textContent = adminCache.projects.filter(p=>p.status==="approved").length;
+    $("admRejected").textContent = adminCache.projects.filter(p=>p.status==="rejected").length;
+    renderAdminTab();
+  } catch (e) {
+    $("adminContent").innerHTML = `<div class="empty">تعذر تحميل بيانات الإدارة: ${esc(firebaseError(e))}<br><button class="btn sm" style="margin-top:10px" onclick="openRulesModal()">عرض قواعد Firestore المطلوبة</button></div>`;
+  }
+}
+
+function renderAdminTab() {
+  const box = $("adminContent");
+  if (activeAdminTab === "devs") {
+    box.innerHTML = adminCache.devs.length ? adminCache.devs.map(d => `
+      <div class="admin-item">
+        <div class="admin-item-main"><h4>${esc(d.name)} <span class="pill ${d.status==="approved"?"ok":d.status==="rejected"?"bad":"warn"}">${esc(d.status||"pending")}</span></h4><p>${esc(d.email)} — ${esc(d.bio||"")}</p></div>
+        <div class="admin-actions">
+          ${d.status!=="approved"?`<button class="btn ok sm" type="button" onclick="admDev('${d.id}','${d.userId}','approved')">اعتماد</button>`:""}
+          ${d.status!=="rejected"?`<button class="btn danger sm" type="button" onclick="admDev('${d.id}','${d.userId}','rejected')">رفض</button>`:""}
+        </div>
+      </div>
+    `).join("") : `<div class="empty">لا توجد طلبات مطورين.</div>`;
+  } else if (activeAdminTab === "apps") {
+    box.innerHTML = adminCache.projects.length ? adminCache.projects.map(p => `
+      <div class="admin-item">
+        <div class="admin-item-main"><h4>${esc(p.name)} <span class="pill ${p.status==="approved"?"ok":p.status==="rejected"?"bad":"warn"}">${esc(STATUS_LABEL[p.status]||p.status)}</span></h4><p>${esc(p.developerName||"")} · ${Number(p.pointsCost||0)} نقطة · ${esc(p.description||"")}</p></div>
+        <div class="admin-actions">
+          ${p.status!=="approved"?`<button class="btn ok sm" type="button" onclick="admApp('${p.id}','approved')">نشر</button>`:""}
+          ${p.status!=="rejected"?`<button class="btn warn sm" type="button" onclick="admApp('${p.id}','rejected')">رفض</button>`:""}
+          <button class="btn danger sm" type="button" onclick="admDelApp('${p.id}')">حذف</button>
+        </div>
+      </div>
+    `).join("") : `<div class="empty">لا توجد تطبيقات.</div>`;
+  } else if (activeAdminTab === "users") {
+    box.innerHTML = adminCache.users.length ? adminCache.users.map(u => `
+      <div class="admin-item">
+        <div class="admin-item-main"><h4>${esc(u.name||"مستخدم")} <span class="pill">${esc(u.role||"user")}</span></h4><p>${esc(u.email||"")} · النقاط: <strong>${Number(u.points||0)}</strong> · حالة المطور: ${esc(u.developerStatus||"none")}</p></div>
+        <div class="admin-actions"><button class="btn soft sm" type="button" onclick="admPts('${u.id}','${esc(u.name||u.email||"")}')">تعديل النقاط</button></div>
+      </div>
+    `).join("") : `<div class="empty">لا يوجد مستخدمون.</div>`;
+  } else if (activeAdminTab === "support") {
+    box.innerHTML = adminCache.support.length ? adminCache.support.map(s => `
+      <div class="admin-item">
+        <div class="admin-item-main"><h4>${esc(s.type)}: ${esc(s.subject)} <span class="pill ${s.status==="new"?"warn":"ok"}">${s.status==="new"?"جديدة":"تمت المراجعة"}</span></h4><p>${esc(s.userEmail||"")} — ${esc(s.message||"")}</p></div>
+        <div class="admin-actions">${s.status==="new"?`<button class="btn ok sm" type="button" onclick="admSup('${s.id}')">تمت المراجعة</button>`:""}</div>
+      </div>
+    `).join("") : `<div class="empty">لا توجد رسائل دعم.</div>`;
+  } else {
+    box.innerHTML = adminCache.tx.length ? adminCache.tx.slice(0,50).map(t => `<div class="admin-item"><div class="admin-item-main"><h4>${esc(t.description||t.type)}</h4><p>UID: ${esc(t.userId||"")}</p></div><span class="pill ${Number(t.amount)>=0?"ok":"bad"}">${Number(t.amount)>=0?"+"+t.amount:t.amount} نقطة</span></div>`).join("") : `<div class="empty">لا توجد عمليات نقاط.</div>`;
+  }
+}
+
+async function admDev(id, uid, status) {
+  try {
+    await db.collection("developerRequests").doc(id).update({ status });
+    await db.collection("users").doc(uid).set({ role:status==="approved"?"developer":"user", developerStatus:status }, { merge:true });
+    toast("تم تحديث حالة المطور."); loadAdmin();
+  } catch (e) { toast(firebaseError(e)); }
+}
+async function admApp(id, status) {
+  try { await db.collection("projects").doc(id).update({ status, developerVerified:status==="approved" }); toast("تم تحديث حالة التطبيق."); loadAdmin(); loadApps(); }
+  catch (e) { toast(firebaseError(e)); }
+}
+async function admDelApp(id) {
+  if (!confirm("حذف التطبيق نهائياً؟")) return;
+  try { await db.collection("projects").doc(id).delete(); toast("تم حذف التطبيق."); loadAdmin(); loadApps(); }
+  catch (e) { toast(firebaseError(e)); }
+}
+async function admSup(id) {
+  try { await db.collection("supportMessages").doc(id).update({ status:"reviewed" }); toast("تمت المراجعة."); loadAdmin(); }
+  catch (e) { toast(firebaseError(e)); }
+}
+async function admPts(uid, label) {
+  const v = prompt(`أدخل نقاطاً لإضافتها أو خصمها من (${label}) — مثال: 10 أو -5`);
+  if (v === null) return;
+  const amt = Number(v);
+  if (!Number.isFinite(amt) || amt === 0) return toast("أدخل رقماً صحيحاً.");
+  try {
+    const ref = db.collection("users").doc(uid);
+    await db.runTransaction(async tx => {
+      const snap = await tx.get(ref);
+      const cur = Number(snap.data()?.points)||0;
+      tx.update(ref, { points:Math.max(0, cur+amt) });
+      tx.set(db.collection("pointTransactions").doc(), { userId:uid, type:"admin_adjust", amount:amt, description:amt>0?"إضافة نقاط من الإدارة":"خصم نقاط من الإدارة", createdAt:firebase.firestore.FieldValue.serverTimestamp() });
+    });
+    toast("تم تعديل النقاط."); loadAdmin();
+  } catch (e) { toast(firebaseError(e)); }
+}
+function openRulesModal() {
+  showModal("قواعد أمان Firestore", `<p class="muted">انسخ هذه القواعد وألصقها في Firebase Console ← Firestore Database ← Rules.</p><div class="code-box">${esc(FIRESTORE_RULES)}</div><button class="btn" style="width:100%;margin-top:10px" type="button" onclick="navigator.clipboard.writeText(FIRESTORE_RULES).then(()=>toast('تم النسخ'))">نسخ القواعد</button>`);
+}
+
+/* ---------- Events & Init ---------- */
+$("brandHome").onclick = () => setMode("store");
+$("storeShortcut").onclick = () => setMode("store");
+$("devShortcut").onclick = () => setMode("developer");
+$("adminShortcut").onclick = () => setMode("admin");
+$("adminToStoreBtn").onclick = () => setMode("store");
+$("loginBtn").onclick = openAuth;
+$("logoutBtn").onclick = () => auth.signOut();
+$("pointsBadge").onclick = openPointsHistory;
+$("dailyBtn").onclick = claimDailyPoints;
+$("complaintBtn").onclick = openComplaint;
+$("developerBtn").onclick = requestDeveloper;
+$("addAppBtn").onclick = () => openAppForm(null);
+$("refreshDevBtn").onclick = loadDeveloperPanel;
+$("refreshAdminBtn").onclick = loadAdmin;
+$("rulesBtn").onclick = openRulesModal;
+$("search").oninput = renderApps;
+
+document.querySelectorAll(".category[data-category]").forEach(b => b.onclick = () => {
+  activeCategory = b.dataset.category;
+  document.querySelectorAll(".category[data-category]").forEach(x=>x.classList.toggle("active",x===b));
+  renderApps();
+});
+document.querySelectorAll(".tab[data-filter]").forEach(b => b.onclick = () => {
+  activeFilter = b.dataset.filter;
+  document.querySelectorAll(".tab[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
+  renderApps();
+});
+document.querySelectorAll("#adminTabs .tab").forEach(b => b.onclick = () => {
+  activeAdminTab = b.dataset.atab;
+  document.querySelectorAll("#adminTabs .tab").forEach(x=>x.classList.toggle("active",x===b));
+  renderAdminTab();
+});
+
+try {
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+    .then(() => auth.onAuthStateChanged(async user => {
+      currentUser = user;
+      currentProfile = user ? await loadProfile(user) : null;
+      updateAccountUI();
+      renderApps();
+    }))
+    .catch(e => { console.error(e); toast("تعذر حفظ جلسة الدخول."); });
+  loadApps();
+} catch (e) {
+  $("appsGrid").innerHTML = `<div class="empty">تعذر تشغيل Firebase.</div>`;
+  console.error(e);
+}
+</script>
+</body>
+</html>
